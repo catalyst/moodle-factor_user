@@ -34,7 +34,6 @@ use tool_mfa\local\factor\object_factor_base;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class factor extends object_factor_base {
-
     /**
      * User factor implementation.
      * This factor is a singleton, return single instance.

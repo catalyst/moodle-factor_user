@@ -25,7 +25,6 @@ namespace factor_user;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class factor_test extends \advanced_testcase {
-
     /**
      * Tests that a user in the exemption list receives STATE_PASS.
      *
