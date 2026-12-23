@@ -16,19 +16,19 @@
 
 namespace factor_user;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
 /**
  * Tests for user exemption factor.
  *
- * @covers      \factor_user\factor
  * @package     factor_user
  * @copyright   Catalyst IT
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversClass(factor::class)]
 final class factor_test extends \advanced_testcase {
     /**
      * Tests that a user in the exemption list receives STATE_PASS.
-     *
-     * @covers ::get_state
      */
     public function test_exempted_user_passes(): void {
         $this->resetAfterTest();
@@ -45,8 +45,6 @@ final class factor_test extends \advanced_testcase {
 
     /**
      * Tests that a user NOT in the exemption list receives STATE_NEUTRAL.
-     *
-     * @covers ::get_state
      */
     public function test_non_exempted_user_is_neutral(): void {
         $this->resetAfterTest();
@@ -63,8 +61,6 @@ final class factor_test extends \advanced_testcase {
 
     /**
      * Tests that an empty config results in STATE_NEUTRAL for all users.
-     *
-     * @covers ::get_state
      */
     public function test_empty_config_is_neutral(): void {
         $this->resetAfterTest();
@@ -82,8 +78,6 @@ final class factor_test extends \advanced_testcase {
     /**
      * Tests get_exempted_usernames parses usernames correctly,
      * including trimming whitespace and ignoring blank lines.
-     *
-     * @covers ::get_exempted_usernames
      */
     public function test_get_exempted_usernames(): void {
         $this->resetAfterTest();
@@ -103,8 +97,6 @@ final class factor_test extends \advanced_testcase {
 
     /**
      * Tests get_summary_condition with exempted users.
-     *
-     * @covers ::get_summary_condition
      */
     public function test_get_summary_condition_with_users(): void {
         $this->resetAfterTest();
@@ -121,8 +113,6 @@ final class factor_test extends \advanced_testcase {
 
     /**
      * Tests get_summary_condition when no users are configured.
-     *
-     * @covers ::get_summary_condition
      */
     public function test_get_summary_condition_empty(): void {
         $this->resetAfterTest();
